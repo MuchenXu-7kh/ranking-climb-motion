@@ -40,3 +40,11 @@ npx remotion render src/index.ts RankingClimbMotion out/ranking-climb-motion.mp4
   3. 攀升曲线改为 1.26–2.6s 完成，被顶行提前 0.45 行触发弹簧；`fy` 改为跟随 Alibaba 行；
   4. 中段 `s` 从 1.45 提到 1.6 左右，甩镜段模糊 9→3.2。
 - 最终渲染：1080×1920、30fps、240 帧、8.0s、约 4.4 MB。
+
+## 5. 仓库与绑定
+
+- `gh` CLI 在本机不可用，改用 GitHub REST API：`POST /user/repos` 创建公开仓库 `MuchenXu-7kh/ranking-climb-motion`（HTTP 201，`private: false`）。
+- `git init -b main` → `git add -A` → 单次提交 `6657e0a`（25 个文件：源码、package-lock.json、README.md、PROCESS.md、字体与颗粒贴图；`node_modules/`、`out/` 走 .gitignore 不入库）。
+- 用临时 HTTP 头（`http.extraheader` 携带 token，不写进 remote URL）push 到 `main`，再用 API 校验：`private=false`、远端 HEAD 与本地 HEAD 一致（`6657e0a`），README 可匿名 raw 访问（200）。
+- 调绑定接口：`POST https://motionface.cc/api/recordings/8850561c-1ae6-4f37-97a7-4f2032acf773/repository`，body `{"github_url":"https://github.com/MuchenXu-7kh/ranking-climb-motion"}`，返回 200，绑定记录 `f1d702f5-6659-4e35-a0d5-45e6a266b6d7`，`recording_id` 与 `github_url` 均与本次目标一致。
+- 落盘前扫描仓库与历史，确认没有签名视频地址、绑定凭证或云存储密钥等字样。
